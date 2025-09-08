@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Certificate Generator</h1>
+        <div class="input-group">
+            <label for="userName">Enter Your Name:</label>
+            <input type="text" id="userName" placeholder="e.g., John Doe">
+        </div>
+        <div class="input-group">
+            <label for="certificateText">Certificate Text:</label>
+            <textarea id="certificateText" rows="5" placeholder="e.g., for successfully completing the Web Development course."></textarea>
+        </div>
+        <button id="generatePdf">Generate & Download Certificate</button>
+
+        <div id="certificate" class="certificate-preview">
+            <div class="certificate-content">
+                <h2>Certificate of Achievement</h2>
+                <p>This certifies that</p>
+                <h1 id="displayUserName"></h1>
+                <p id="displayText"></p>
+                <p class="date">Date: <span id="currentDate"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Mail, Phone, Facebook, Linkedin, Globe } from "lucide-react";
 import MukeshJadon from "./Resources/MukeshJadon.jpg";
 import PoonamGera from "./Resources/PoonamGera.jpg";
@@ -125,11 +126,19 @@ const ContactPage = () => {
                     NSS Core-Team{" "}
                     <span className="text-orange-500">2024-25</span>
                 </h1>
-                <p className="text-slate-200 text-center mb-16 max-w-2xl mx-auto">
+                <p className="text-slate-200 text-center mb-8 max-w-2xl mx-auto">
                     Meet the dedicated team behind NSS LNMIIT who work
                     tirelessly to make a positive impact on society through
                     various initiatives and programs.
                 </p>
+                <div className="text-center mb-16">
+                    <Link
+                        to="/all-members"
+                        className="inline-block bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300"
+                    >
+                        View All Members
+                    </Link>
+                </div>
 
                 {/* Faculty Coordinators */}
                 <section className="mb-16">

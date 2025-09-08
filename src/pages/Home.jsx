@@ -11,8 +11,6 @@ import Navbar from "./Homepage/Navbar";
 import  TestimonialSlider from "./Homepage/TestimonialSlider";
 import PhotoGallery from "./PhotoGallery/PhotoGallery";
 import { useState } from "react";
-import EventDetails from "./Events/EventDetails";  
-import EventList2 from "./Events/EventList2";
 
 
 function Home() {

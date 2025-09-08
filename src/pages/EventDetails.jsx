@@ -4,6 +4,7 @@ import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { EventContext } from "../context/EventContext";
+import { generateCertificate } from "../utils/certificateGenerator";
 
 const EventDetails = () => {
     const { eventId } = useParams();
@@ -184,7 +185,7 @@ const EventDetails = () => {
                                 <span className="font-semibold ">Date:</span>
                                 <span className="text-gray-200">
                                     {" "}
-                                    {new Date(event.date).toLocaleDateString()}
+                                    {event.date?.toDate().toLocaleDateString()}
                                 </span>
                             </div>
                             <div>
@@ -316,6 +317,26 @@ const EventDetails = () => {
                             Attendance not taken yet.
                         </p>
                     )}
+
+                    {user &&
+                        event.attendanceLocked &&
+                        event.registeredMembers?.includes(user.uid) &&
+                        event.attendanceRecords?.[user.uid]?.attended && (
+                            <div className="mt-10 text-center">
+                                <button
+                                    className="px-6 py-3 bg-blue-500 text-white font-bold rounded-md hover:bg-blue-600"
+                                    onClick={() =>
+                                        generateCertificate(
+                                            `${user.firstName} ${user.lastName}`,
+                                            event.title,
+                                            event.date?.toDate().toLocaleDateString()
+                                        )
+                                    }
+                                >
+                                    Download Certificate
+                                </button>
+                            </div>
+                        )}
                 </div>
             </div>
         </section>

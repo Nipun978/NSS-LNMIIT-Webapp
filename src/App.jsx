@@ -23,6 +23,7 @@ import { EventProvider } from "./context/EventContext";
 import NotApproved from "./pages/NotApproved";
 import EventDetails from "./pages/EventDetails";
 import PhotoGallery from "./pages/PhotoGallery/PhotoGallery";
+import AllMembers from "./pages/AllMembers";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -165,6 +166,7 @@ function App() {
                             path="/events/:eventId"
                             element={<EventDetails />}
                         />
+                        <Route path="/all-members" element={<AllMembers />} />
                     </Routes>
                 </div>
             </EventProvider>

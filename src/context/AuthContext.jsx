@@ -5,6 +5,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 import { doc, setDoc, getDoc, onSnapshot } from "firebase/firestore"; // For Firestore operations
 import { toast } from "react-toastify";
@@ -76,7 +77,8 @@ export const AuthProvider = ({ children }) => {
     department,
     firstName,
     lastName,
-    username
+    username,
+    photoURL
   ) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(
@@ -95,6 +97,7 @@ export const AuthProvider = ({ children }) => {
         firstName: firstName,
         lastName: lastName,
         username: username,
+        photoURL: photoURL,
       });
 
       toast.success("Registration successful!");
@@ -134,6 +137,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const resetPassword = async (email) => {
+    try {
+      await sendPasswordResetEmail(auth, email);
+      toast.success("Password reset email sent! Please check your inbox.");
+    } catch (error) {
+      toast.error("Failed to send password reset email: " + error.message);
+      throw error;
+    }
+  };
+
   const value = {
     user,
     loading,
@@ -141,6 +154,7 @@ export const AuthProvider = ({ children }) => {
     register,
     logout,
     updateUser,
+    resetPassword,
   };
 
   return (

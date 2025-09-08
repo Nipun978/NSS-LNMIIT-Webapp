@@ -114,7 +114,7 @@ const EventCard = ({ event, onStatusChange, user, updateEvent, fetchEvents: prop
                         {/* Hidden by default, shown on hover */}
                         <div className="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 mt-6 text-sm space-y-2">
                             <p>Venue: {event.venue}</p>
-                            <p>Date and Time: {new Date(event.date).toLocaleDateString()} at {event.startTime}</p>
+                            <p>Date and Time: {event.date?.toDate().toLocaleDateString()} at {event.startTime}</p>
                             {/* <p>Created by: {event.createdBy?.username || "N/A"}</p>
                             {event.approvedBy && (
                                 <p>Approved by: {event.approvedBy?.username}</p>
